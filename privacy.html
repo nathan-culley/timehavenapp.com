@@ -172,6 +172,7 @@
         <li><strong>Focus session data</strong> &mdash; session duration, completion status, and timestamps</li>
         <li><strong>Daily records</strong> &mdash; total focus minutes and session counts per day</li>
         <li><strong>Aggregate Screen Time data</strong> (optional) &mdash; if you grant permission, Timehaven receives threshold events from iOS as your total daily screen time crosses increments of your daily screen time budget (including the 80% and 100% marks used for notifications). Timehaven never receives individual app names, per-app usage breakdowns, or browsing activity.</li>
+        <li><strong>Sleep window result</strong> (optional) &mdash; if you turn on sleep tracking, Timehaven keeps one yes-or-no answer per night: whether your phone was used for more than 10 minutes between the bedtime and wake-up time you chose. It does not record when you used your phone or what you opened.</li>
         <li><strong>Creature and garden state</strong> &mdash; your companion's mood, health, and garden growth progress</li>
         <li><strong>App preferences</strong> &mdash; your creature's name, default session duration, and settings</li>
       </ul>
@@ -192,6 +193,7 @@
       <p>How it works:</p>
       <ul>
         <li>Timehaven registers a daily monitoring schedule (midnight to midnight) with iOS, along with usage thresholds at increments of your daily screen time budget.</li>
+        <li>If you turn on sleep tracking, Timehaven registers a second schedule covering only your chosen sleep window, with a single 10-minute usage threshold. If that threshold is crossed, the extension marks the night as not restful. Nothing else about the night is recorded.</li>
         <li>When your total device screen time crosses one of these increments, iOS sends a callback to a Timehaven extension running on your device.</li>
         <li>The extension writes only aggregate totals (minutes used, pickup count) to Timehaven's private on-device storage. The main Timehaven app reads these totals to adjust your creature's mood and garden state.</li>
         <li>Individual app names, websites visited, and per-app usage breakdowns are <strong>never accessed, transmitted, or stored</strong>. Timehaven does not request the "App and Website Usage" entitlement.</li>
@@ -199,11 +201,14 @@
       <p>You can revoke Screen Time access at any time through <a href="https://support.apple.com/en-us/HT208982" target="_blank" rel="noopener">iOS Settings &gt; Screen Time</a>. Revocation stops all monitoring immediately. Timehaven's focus timer continues to work even if Screen Time access is denied or revoked.</p>
       <p>No Screen Time data ever leaves your device. There are no servers, analytics pipelines, or cloud backups involved.</p>
 
-      <h2>Subscriptions</h2>
-      <p>If you subscribe to Timehaven Premium, the transaction is handled entirely by Apple through the App Store. We receive confirmation that you have an active subscription, but we do not receive your payment details, Apple ID, or billing information. See <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a> for details on how Apple handles purchases.</p>
+      <h2>Widgets and the Lock Screen Timer</h2>
+      <p>If you add a Timehaven widget, or run a timer that appears on your Lock Screen, iOS displays a small summary that Timehaven prepares on your device: your companion's name and mood, today's progress, your streak, your Amber balance, and the running timer. This summary stays on your device like everything else.</p>
+
+      <h2>Purchases</h2>
+      <p>If you buy Timehaven Premium, as a subscription or as a one-time lifetime purchase, the transaction is handled entirely by Apple through the App Store. The app receives confirmation from Apple that you own Premium, but we do not receive your payment details, Apple ID, or billing information. See <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a> for details on how Apple handles purchases.</p>
 
       <h2>Third-Party Services</h2>
-      <p>Timehaven does not integrate any third-party analytics, advertising, or tracking SDKs. The only third-party service involved is Apple's StoreKit for subscription management.</p>
+      <p>Timehaven does not integrate any third-party analytics, advertising, or tracking SDKs. The only third-party service involved is Apple's StoreKit for purchases.</p>
 
       <h2>Children's Privacy</h2>
       <p>Timehaven is not directed at children under 13. We do not knowingly collect any information from children. Since no personal data is collected from any user, there is no children's data at risk.</p>
