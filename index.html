@@ -422,20 +422,38 @@
     }
 
     /* ============================================
-       PRICING — CSS removed during post-launch cleanup (2026-05-20).
-       Original classes (.pricing-grid, .pricing-card and variants,
-       .pricing__footnote) lived here. Restore when paywall is
-       reintroduced — see Timehaven Dashboard for roadmap.
+       WHAT'S NEW + PRICING
        ============================================ */
+    .new__shot {
+      width: 100%;
+      max-width: 270px;
+      margin: 0 auto 1.25rem;
+      border-radius: 20px;
+      border: 1px solid var(--color-border);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    .new__also { text-align: center; margin-top: 2.5rem; }
+
+    .new__note {
+      text-align: center;
+      color: var(--color-text-light);
+      font-size: 0.9rem;
+      max-width: 620px;
+      margin: 0.75rem auto 0;
+    }
+
+    .plan__list { padding-left: 1.2rem; margin-bottom: 1rem; }
 
     /* ============================================
        STATS ROW (Social Proof)
        ============================================ */
     .stats-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 2rem;
-      margin-top: 2rem;
+      max-width: 640px;
+      margin: 2rem auto 0;
     }
 
     .stat-block {
@@ -587,43 +605,40 @@
   </section>
 
   <!-- ==========================================
-       WHAT'S NEW IN 1.2 — UNCOMMENT WHEN v1.2 SHIPS
-       ==========================================
-       ⚠️ THE COPY BELOW IS STALE (flagged 2026-08-30). It was written
-       for v1.1, which was never released. v1.1 shipped to TestFlight
-       only; the public is still on v1.0, and the next App Store
-       release is v1.2.
-
-       That means this section must be REWRITTEN before it is
-       uncommented — it currently sells only passive Screen Time
-       tracking, but a visitor updating from 1.0 gets BOTH that and
-       all of Mechanics v2 (Amber economy, creature Bond/evolution,
-       the Stable, player-directed garden building). See the approved
-       1.0 -> 1.2 "What's New" copy in the vault at
-       "2026-08-30 Timehaven v1.2 - Release Notes and Test Plan".
-
-       Uncomment the rewritten block when:
-         (1) v1.2 is approved by Apple, and
-         (2) v1.2 is live on the App Store.
-       The section is intentionally above-the-fold-adjacent (right
-       after the hero) so returning v1.0 users immediately see what's
-       new on revisit. Remove after ~4 weeks once v1.2 is no longer
-       "new".
-       ==========================================
-
-  <section class="section">
+       WHAT'S NEW IN 1.2 (live 2026-12-28). Written for someone who
+       knows 1.0. Take it down after about four weeks.
+       ========================================== -->
+  <section class="section" id="whats-new">
     <div class="container">
-      <span class="hero__badge" style="display: inline-block; margin-bottom: 1rem;">New in 1.1</span>
-      <h2 class="section-header">Your creature can now feel your whole day.</h2>
-      <div class="problem__text">
-        <p>The original Timehaven asked you to start a focus session to grow your garden. The update adds a quieter path: with your permission, Timehaven can passively notice how much you use your phone throughout the day — no timer required.</p>
-        <p>Your creature responds to your <strong>real</strong> habits, not just the ones you opt into measuring. Focus sessions still work exactly the same. All data stays on your device. You can turn the feature off any time.</p>
-        <p style="margin-top: 1rem;"><a href="https://apps.apple.com/us/app/timehaven/id6760618277" class="btn btn--primary">Get the update on the App Store &rarr;</a></p>
+      <div class="text-center">
+        <span class="hero__badge">New in 1.2</span>
+        <h2 class="section-header">Your day shapes your companion. You shape the garden.</h2>
+        <p class="section-subtext mx-auto">The first Timehaven only knew about the focus sessions you started. Now, if you allow Screen Time, it can follow your whole day.</p>
       </div>
+
+      <div class="steps">
+        <div class="step">
+          <img src="assets/new-companion.webp" width="660" height="960" loading="lazy" class="new__shot" alt="Companion screen: a thriving Sproutfox with its current mood">
+          <h3 class="step__title">A mood that follows your day</h3>
+          <p class="step__desc">Pick a daily screen time budget. Your companion is lively when you're well under it and gets sleepy when you go over. Timehaven never sends your screen time to us or anyone else.</p>
+        </div>
+        <div class="step">
+          <img src="assets/new-garden.webp" width="660" height="960" loading="lazy" class="new__shot" alt="Garden screen: a fenced garden of flowers, bushes and trees with a fox in the middle">
+          <h3 class="step__title">A garden you build yourself</h3>
+          <p class="step__desc">Good days earn Amber, ready each morning. Spend it on grass, flowers, bushes, trees and more land. A rough week can make the garden wilt, but nothing you built is taken away.</p>
+        </div>
+        <div class="step">
+          <img src="assets/new-stable.webp" width="660" height="960" loading="lazy" class="new__shot" alt="Stable screen: Emberling, Dewdrop and Frostling, each with a Bond bar">
+          <h3 class="step__title">Creatures that grow up</h3>
+          <p class="step__desc">Every focus session builds your Bond, and your companion grows from baby to adult. Welcome a second creature and choose who comes along each day.</p>
+        </div>
+      </div>
+
+      <p class="new__also"><strong>Also new:</strong> home screen widgets, a Pomodoro timer, and an optional sleep window that rewards leaving your phone alone overnight.</p>
+      <p class="new__note">Updating from 1.0? Your creature, garden and history come with you. Screenshots include some Premium plants, creatures and growth stages.</p>
+      <p class="text-center" style="margin-top: 1.5rem;"><a href="https://apps.apple.com/us/app/timehaven/id6760618277" class="btn btn--primary">Get 1.2 on the App Store &rarr;</a></p>
     </div>
   </section>
-
-       ========================================== -->
 
   <!-- ==========================================
        THE PROBLEM
@@ -714,12 +729,12 @@
         <div class="feature-card">
           <div class="feature-card__icon">🐾</div>
           <h3 class="feature-card__title">A friend who notices.</h3>
-          <p class="feature-card__desc">Your companion has moods, reactions, and a personality that evolves based on your habits. They celebrate your good days and gently nudge you on tough ones. Name them. Dress them up. Watch them grow.</p>
+          <p class="feature-card__desc">Your companion has moods, reactions, and a personality that evolves based on your habits. They celebrate your good days and gently nudge you on tough ones. Name them. Watch them grow.</p>
         </div>
         <div class="feature-card">
           <div class="feature-card__icon">✨</div>
           <h3 class="feature-card__title">A garden that grows with you.</h3>
-          <p class="feature-card__desc">Your 4&times;4 garden blooms and wilts based on your daily habits. Watch flowers grow, tiles fill with life, and your little world flourish as you build consistency.</p>
+          <p class="feature-card__desc">Your garden blooms and wilts based on your daily habits. Watch flowers grow, tiles fill with life, and your little world flourish as you build consistency.</p>
         </div>
         <div class="feature-card">
           <div class="feature-card__icon">📊</div>
@@ -736,10 +751,39 @@
   </section>
 
   <!-- ==========================================
-       PRICING — removed during post-launch landing page cleanup (2026-04-19)
-       TODO: restore when premium subscription is reintroduced (see
-       Timehaven Dashboard for v1.2+ roadmap)
+       PRICING (US prices, checked on the App Store 2026-12-30)
        ========================================== -->
+  <section class="section section--alt" id="pricing">
+    <div class="container">
+      <h2 class="section-header text-center">Free to use. Premium for a bigger world.</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3 class="feature-card__title">Always free</h3>
+          <ul class="plan__list">
+            <li>Screen time and sleep tracking</li>
+            <li>Focus and Pomodoro timers</li>
+            <li>Streaks, widgets and achievements</li>
+            <li>Two creatures, grown to adult</li>
+            <li>A garden up to 6&times;6</li>
+          </ul>
+          <p class="feature-card__desc">No ads. Amber is earned, never sold.</p>
+        </div>
+        <div class="feature-card">
+          <h3 class="feature-card__title">Timehaven Premium</h3>
+          <ul class="plan__list">
+            <li>Gardens up to 8&times;8</li>
+            <li>Advanced and Legendary stages</li>
+            <li>Frostling, who banks streak freezes</li>
+            <li>Room for more creatures</li>
+            <li>The Greenhouse, with six new plants</li>
+            <li>Insights into your patterns</li>
+          </ul>
+          <p class="feature-card__desc"><strong>$49.99 once</strong>, $29.99 a year or $3.99 a month.</p>
+        </div>
+      </div>
+      <p class="new__note">US prices; others may differ. Yearly and monthly plans renew unless you cancel at least 24 hours before the period ends. Premium opens these up; you still build and unlock them with Amber you earn.</p>
+    </div>
+  </section>
 
   <!-- ==========================================
        SOCIAL PROOF / WHY NOW
@@ -756,10 +800,6 @@
         <div class="stat-block">
           <div class="stat-block__number">6h 27m</div>
           <div class="stat-block__label">average daily screen time for Gen Z</div>
-        </div>
-        <div class="stat-block">
-          <div class="stat-block__number">0</div>
-          <div class="stat-block__label">apps that combine a virtual pet with screen time tracking</div>
         </div>
       </div>
 
